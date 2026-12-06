@@ -12,7 +12,9 @@
 
 ## Website trực tuyến
 
-👉 **https://danghungthai41.github.io/sao-tien-hai-hotel/** (GitHub Pages, tự cập nhật mỗi lần đẩy code lên nhánh `main`)
+Triển khai miễn phí trên **Vercel**: vercel.com/new → Import repo này → Framework Preset: **Vite** → Deploy. Vercel tự build lại mỗi lần đẩy code lên nhánh `main`.
+
+(Có sẵn workflow GitHub Pages trong `.github/workflows/deploy.yml` nếu tài khoản dùng được GitHub Actions.)
 
 ## Xem ngay (không cần cài đặt)
 
