@@ -83,7 +83,7 @@ export default function BookingPage() {
   }
 
   return (
-    <>
+    <div className="has-mobile-cta">
       <PublicNav />
       <div className="container section">
         <div className="section-title" style={{ marginBottom: 24 }}>
@@ -97,7 +97,7 @@ export default function BookingPage() {
           <div className="field">Số đêm<div style={{ padding: '9px 0', fontWeight: 700, color: 'var(--ink)' }}>{valid ? `${n} đêm` : 'Ngày không hợp lệ'}</div></div>
         </div>
 
-        <div className="grid" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', gap: 20, alignItems: 'start' }}>
+        <div className="grid split" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', gap: 20, alignItems: 'start' }}>
           <div className="grid g2">
             {db.roomTypes.map((t) => {
               const free = avail[t.id]
@@ -127,7 +127,7 @@ export default function BookingPage() {
             })}
           </div>
 
-          <form className="card" onSubmit={submit} style={{ position: 'sticky', top: 80 }}>
+          <form className="card sticky-summary" id="thong-tin" onSubmit={submit} style={{ position: 'sticky', top: 80 }}>
             <h3>Thông tin đặt phòng</h3>
             {type ? (
               <div className="card mb" style={{ background: 'var(--sand)', boxShadow: 'none' }}>
@@ -166,7 +166,13 @@ export default function BookingPage() {
           </form>
         </div>
       </div>
+      {type && q && (
+        <div className="mobile-cta">
+          <div className="t">{type.name} · {n} đêm<b>{money(q.total)}</b></div>
+          <a href="#thong-tin" className="btn sun" onClick={(e) => { e.preventDefault(); document.getElementById('thong-tin')?.scrollIntoView({ behavior: 'smooth' }) }}>Điền thông tin</a>
+        </div>
+      )}
       <PublicFooter />
-    </>
+    </div>
   )
 }

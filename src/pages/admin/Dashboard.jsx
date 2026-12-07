@@ -44,7 +44,7 @@ export default function Dashboard() {
         <Stat icon={Wallet} label="Doanh thu tháng này" value={shortMoney(revMonth)} color="#2a9d8f" />
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', alignItems: 'start' }}>
+      <div className="grid split" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)', alignItems: 'start' }}>
         <div className="card">
           <div className="row between mb"><h3 style={{ margin: 0 }}>Sơ đồ phòng</h3><Legend counts={counts} /></div>
           <RoomMap rooms={db.rooms} />

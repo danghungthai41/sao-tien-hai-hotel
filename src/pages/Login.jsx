@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { LogIn } from 'lucide-react'
 import { useHotel } from '../context/HotelContext'
 import { ROLES } from '../data/seed'
+import { Logo } from '../components/Art'
 
 const DEMO = [
   { u: 'admin', p: 'admin123', role: 'admin' },
@@ -26,10 +27,10 @@ export default function Login() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'linear-gradient(160deg,#087e8b,#0b3954)', padding: 20 }}>
+    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'linear-gradient(170deg,#3F7FA0 0%,#0E4D64 55%,#0A3A4C 100%)', padding: 20 }}>
       <div className="card" style={{ width: 'min(420px,100%)', padding: 30 }}>
         <div className="brand" style={{ color: 'var(--navy)', padding: 0, marginBottom: 18 }}>
-          <div className="logo">⭐</div>
+          <Logo size={40} />
           <div>Sao Hải Tiến<small style={{ color: 'var(--muted)' }}>Đăng nhập hệ thống quản lý</small></div>
         </div>
         <form className="grid" onSubmit={submit}>

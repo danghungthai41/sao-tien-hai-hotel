@@ -120,7 +120,7 @@ export default function Bookings() {
 
       {tab === 'timeline' && (
         <div className="card table-wrap">
-          <table style={{ fontSize: 12 }}>
+          <table className="keep" style={{ fontSize: 12 }}>
             <thead>
               <tr><th>Phòng</th>{days.map((d) => <th key={d} style={{ textAlign: 'center', padding: 6 }}>{d.slice(8)}/{d.slice(5, 7)}</th>)}</tr>
             </thead>

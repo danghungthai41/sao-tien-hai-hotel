@@ -1,10 +1,12 @@
-import { NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, BedDouble, CalendarCheck, ConciergeBell, UtensilsCrossed, Sparkles,
-  Users, BarChart3, Globe, Tags, Settings, LogOut, GraduationCap, RotateCcw,
+  Users, BarChart3, Globe, Tags, Settings, LogOut, GraduationCap, RotateCcw, Menu, X,
 } from 'lucide-react'
 import { useHotel } from '../context/HotelContext'
 import { ROLES } from '../data/seed'
+import { Logo } from './Art'
 
 // Menu quản trị – mỗi mục gắn với tuần thực hiện và quyền truy cập
 export const MENU = [
@@ -28,16 +30,31 @@ export function canAccess(user, path) {
 export default function AdminLayout() {
   const { user, logout, resetData, ask } = useHotel()
   const nav = useNavigate()
+  const loc = useLocation()
+  const [open, setOpen] = useState(false)
+
+  // Đóng menu ngăn kéo khi chuyển trang (điện thoại / máy tính bảng)
+  useEffect(() => { setOpen(false) }, [loc.pathname])
+  useEffect(() => {
+    if (!open) return
+    const h = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [open])
+
   if (!user) return <Navigate to="/login" replace />
+  const current = [...MENU].sort((a, b) => b.to.length - a.to.length).find((m) => loc.pathname.startsWith(m.to))
 
   return (
-    <div className="admin">
-      <aside className="sidebar">
+    <div className={`admin ${open ? 'open' : ''}`}>
+      <div className="backdrop" onClick={() => setOpen(false)} />
+      <aside className="sidebar" aria-label="Menu quản trị">
         <div className="brand">
-          <div className="logo">⭐</div>
-          <div>Sao Hải Tiến<small>Hệ thống quản lý khách sạn</small></div>
+          <Logo size={38} light />
+          <div style={{ flex: 1 }}>Sao Hải Tiến<small>Quản lý khách sạn</small></div>
+          <button className="x menu-close" style={{ color: '#CFE4EA' }} onClick={() => setOpen(false)} aria-label="Đóng menu"><X size={20} /></button>
         </div>
-        <div className="nav-group">Nghiệp vụ</div>
+        <div className="nav-group">Vận hành</div>
         <nav className="nav">
           {MENU.filter((m) => m.roles.includes(user.role)).map((m) => (
             <NavLink key={m.to} to={m.to} end={m.end}>
@@ -57,22 +74,30 @@ export default function AdminLayout() {
         </nav>
       </aside>
       <div className="main">
-        <div className="topbar">
-          <div className="muted small">
-            {new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}
+        <header className="topbar">
+          <div className="row" style={{ flexWrap: 'nowrap', minWidth: 0 }}>
+            <button className="icon-btn menu-btn" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu size={20} /></button>
+            <div style={{ minWidth: 0 }}>
+              <div className="bold" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{current?.label || 'Quản trị'}</div>
+              <div className="muted small date">
+                {new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}
+              </div>
+            </div>
           </div>
-          <div className="row">
-            <div className="avatar">{user.name.split(' ').pop()[0]}</div>
-            <div>
+          <div className="who">
+            <div className="avatar" title={user.name}>{user.name.split(' ').pop()[0]}</div>
+            <div className="name">
               <div className="bold small">{user.name}</div>
               <div className="muted" style={{ fontSize: 12 }}>{ROLES[user.role]}</div>
             </div>
-            <button className="btn ghost sm" onClick={() => { logout(); nav('/login') }}><LogOut size={15} /> Đăng xuất</button>
+            <button className="btn ghost sm" onClick={() => { logout(); nav('/login') }} aria-label="Đăng xuất">
+              <LogOut size={15} /> <span className="logout-text">Đăng xuất</span>
+            </button>
           </div>
-        </div>
-        <div className="content">
+        </header>
+        <main className="content">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   )

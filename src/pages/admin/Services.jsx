@@ -36,7 +36,7 @@ export default function Services() {
       </div>
 
       {tab === 'order' && (
-        <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', alignItems: 'start' }}>
+        <div className="grid split" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', alignItems: 'start' }}>
           <div className="card">
             <h3>Phòng đang có khách</h3>
             {inHouse.map((b) => (

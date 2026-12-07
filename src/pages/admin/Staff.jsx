@@ -62,7 +62,7 @@ export default function Staff() {
 
       {tab === 'perm' && (
         <div className="card table-wrap">
-          <table>
+          <table className="keep">
             <thead><tr><th>Chức năng</th><th>Tuần</th>{Object.values(ROLES).map((r) => <th key={r} style={{ textAlign: 'center' }}>{r}</th>)}</tr></thead>
             <tbody>
               {MENU.map((m) => (
@@ -81,7 +81,7 @@ export default function Staff() {
 
       {tab === 'shift' && (
         <div className="card table-wrap">
-          <table>
+          <table className="keep">
             <thead><tr><th>Ca</th>{days.map((d) => <th key={d}>{new Date(d + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'short' })} {d.slice(8)}/{d.slice(5, 7)}</th>)}</tr></thead>
             <tbody>
               {SHIFTS.map((sh) => (

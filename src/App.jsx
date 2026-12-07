@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useHotel } from './context/HotelContext'
 import AdminLayout, { canAccess } from './components/AdminLayout'
@@ -30,7 +31,27 @@ function Guard({ children }) {
   return children
 }
 
+// Gắn nhãn cột cho từng ô bảng để trên điện thoại bảng hiển thị thành thẻ (xem index.css)
+function useTableLabels() {
+  useEffect(() => {
+    const label = () => {
+      document.querySelectorAll('.table-wrap table:not(.keep) tbody td:not([data-l])').forEach((td) => {
+        const head = td.closest('table').querySelector('thead tr')
+        let i = 0
+        let p = td
+        while ((p = p.previousElementSibling)) i += p.colSpan || 1
+        td.dataset.l = head?.cells[i]?.textContent?.trim() || ''
+      })
+    }
+    label()
+    const mo = new MutationObserver(label)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [])
+}
+
 export default function App() {
+  useTableLabels()
   return (
     <>
       <Routes>
